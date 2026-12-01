@@ -364,7 +364,14 @@
   border-radius: 14px; padding: .875rem 1rem;
   display: inline-block;
 }
-.footer-signature { height: 38px; width: auto; opacity: .9; }
+.footer-signature {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  opacity: .9;
+  filter: brightness(0) invert(1);
+}
 .footer-sig-name {
   font-family: 'Poppins', sans-serif;
   color: rgba(255,255,255,.45);

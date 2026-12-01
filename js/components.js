@@ -121,7 +121,7 @@
             Anil Kumar Singh dwara sanchalit, Delhua Village, Rohtas, Bihar.
           </p>
           <div class="footer-signature-wrap">
-            <img src="signaturemanish.jpeg" alt="Anil Kumar Singh ki hastakshar" class="footer-signature" />
+            <img src="assets/logo/signature.png" alt="Delhua Dairy seal with Anil Kumar Singh's signature" class="footer-signature" width="1254" height="1254" loading="lazy" decoding="async" />
             <span class="footer-sig-name">Anil Kumar Singh — Sansthapak</span>
           </div>
         </div>
@@ -177,9 +177,9 @@
           </div>
           <div class="footer-social" role="list" aria-label="Social Media Links">
             <a href="#" class="social-icon" aria-label="Facebook" role="listitem"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-            <a href="#" class="social-icon" aria-label="Instagram" role="listitem"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/delhuadairy1?avpt=MTJzaGo3czJpMzRtNQ==" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener noreferrer" role="listitem"><i class="fab fa-instagram" aria-hidden="true"></i></a>
             <a href="https://wa.me/917635065908" class="social-icon" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" role="listitem"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-            <a href="#" class="social-icon" aria-label="YouTube" role="listitem"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+            <a href="https://youtube.com/@delhuandairy?si=trj0KnnbUKawLEck" class="social-icon" aria-label="YouTube" target="_blank" rel="noopener noreferrer" role="listitem"><i class="fab fa-youtube" aria-hidden="true"></i></a>
           </div>
         </div>
 
@@ -191,14 +191,14 @@
   <div class="footer-bottom">
     <div class="container-custom">
       <div class="footer-bottom-inner">
-        <span>© 2024 Delhua Dairy. Sabhee adhikaar surakshit. Anil Kumar Singh dwara sanchalit.</span>
+        <span>© 2024 Delhua Dairy. Developed by Manish kumar .</span>
         <div class="footer-bottom-links">
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
         </div>
       </div>
     </div>
-  </div>
+  </div> 
 </footer>
 
 <!-- WhatsApp Float -->

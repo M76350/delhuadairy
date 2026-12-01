@@ -291,52 +291,136 @@ function initProductFilter() {
 function initTestiSlider() {
   const track = $('#testi-track');
   if (!track) return;
-  const slides = $$('.testi-slide', track);
-  if (slides.length < 2) return;
+  const originalSlides = $$('.testi-slide', track);
+  if (originalSlides.length < 2) return;
 
-  const dots     = $$('.testi-dot');
-  const prevBtn  = $('#testi-prev');
-  const nextBtn  = $('#testi-next');
-  let cur = 0, auto;
+  const dots = $$('.testi-dot');
+  const prevBtn = $('#testi-prev');
+  const nextBtn = $('#testi-next');
+  const slider = track.closest('.testi-slider-wrap');
+  const slideCount = originalSlides.length;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let position = slideCount;
+  let auto;
+  let paused = false;
+  let inView = false;
+  let isAnimating = false;
+  let pendingMoves = 0;
+  let touchStartX = 0;
 
-  const visibleSlides = () => {
-    if (window.matchMedia('(min-width: 1024px)').matches) return 3;
-    if (window.matchMedia('(min-width: 768px)').matches) return 2;
-    return 1;
+  const cloneSlides = (slides, label) => {
+    const fragment = document.createDocumentFragment();
+    slides.forEach((slide, i) => {
+      const clone = slide.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.dataset.clone = label;
+      clone.dataset.cloneIndex = String(i);
+      fragment.appendChild(clone);
+    });
+    return fragment;
   };
 
-  const maxIndex = () => Math.max(0, slides.length - visibleSlides());
+  track.insertBefore(cloneSlides(originalSlides, 'before'), track.firstChild);
+  track.appendChild(cloneSlides(originalSlides, 'after'));
 
-  const goTo = idx => {
-    const max = maxIndex();
-    const pageCount = max + 1;
-    cur = pageCount === 1 ? 0 : ((idx % pageCount) + pageCount) % pageCount;
-    track.style.transform = `translateX(-${cur * (100 / visibleSlides())}%)`;
-    dots.forEach((d, i) => {
-      d.hidden = i >= pageCount;
-      d.classList.toggle('active', i === cur);
+  const slides = $$('.testi-slide', track);
+  const updateDots = () => {
+    const current = ((position % slideCount) + slideCount) % slideCount;
+    dots.forEach((dot, i) => {
+      dot.hidden = i >= slideCount;
+      dot.classList.toggle('active', i === current);
+      dot.setAttribute('aria-pressed', String(i === current));
     });
   };
 
-  const startAuto = () => { auto = setInterval(() => goTo(cur + 1), 4500); };
-  const stopAuto  = () => clearInterval(auto);
+  const setPosition = (nextPosition, animate) => {
+    const shouldAnimate = animate && !reducedMotion.matches && nextPosition !== position;
+    position = nextPosition;
+    isAnimating = shouldAnimate;
+    track.style.transition = shouldAnimate ? '' : 'none';
+    track.style.transform = `translate3d(-${slides[position].offsetLeft}px, 0, 0)`;
+    updateDots();
+    if (!shouldAnimate) {
+      track.offsetHeight;
+      track.style.transition = '';
+    }
+  };
 
-  on(prevBtn, 'click', () => { stopAuto(); goTo(cur - 1); startAuto(); });
-  on(nextBtn, 'click', () => { stopAuto(); goTo(cur + 1); startAuto(); });
-  dots.forEach((d, i) => on(d, 'click', () => { stopAuto(); goTo(i); startAuto(); }));
+  const move = direction => {
+    if (isAnimating) {
+      pendingMoves = Math.max(-slideCount, Math.min(slideCount, pendingMoves + direction));
+      return;
+    }
+    if (direction < 0 && position <= 0) setPosition(position + slideCount, false);
+    if (direction > 0 && position >= slides.length - 1) setPosition(position - slideCount, false);
+    setPosition(position + direction, true);
+  };
+  const moveRight = () => move(-1);
+  const moveLeft = () => move(1);
+  const stopAuto = () => window.clearInterval(auto);
+  const startAuto = () => {
+    stopAuto();
+    if (paused || !inView || document.hidden || reducedMotion.matches) return;
+    auto = window.setInterval(moveRight, 4500);
+  };
 
-  /* touch */
-  let tx = 0;
-  on(track, 'touchstart', e => { tx = e.touches[0].clientX; stopAuto(); }, { passive: true });
-  on(track, 'touchend',   e => {
-    const d = tx - e.changedTouches[0].clientX;
-    if (Math.abs(d) > 50) d > 0 ? goTo(cur + 1) : goTo(cur - 1);
+  if ('IntersectionObserver' in window) {
+    const visibilityObserver = new IntersectionObserver(entries => {
+      inView = entries.some(entry => entry.isIntersecting);
+      if (inView) startAuto();
+      else stopAuto();
+    }, { threshold: 0.2 });
+    visibilityObserver.observe(slider);
+  } else {
+    inView = true;
+  }
+
+  track.addEventListener('transitionend', event => {
+    if (event.target !== track || event.propertyName !== 'transform') return;
+    isAnimating = false;
+    if (position < slideCount) setPosition(position + slideCount, false);
+    else if (position >= slideCount * 2) setPosition(position - slideCount, false);
+    if (pendingMoves) {
+      const direction = Math.sign(pendingMoves);
+      pendingMoves -= direction;
+      window.requestAnimationFrame(() => move(direction));
+    }
+  });
+  track.addEventListener('transitioncancel', () => { isAnimating = false; });
+
+  on(prevBtn, 'click', () => { stopAuto(); moveRight(); startAuto(); });
+  on(nextBtn, 'click', () => { stopAuto(); moveLeft(); startAuto(); });
+  dots.forEach((dot, i) => on(dot, 'click', () => {
+    stopAuto();
+    pendingMoves = 0;
+    setPosition(slideCount + i, true);
+    startAuto();
+  }));
+
+  on(track, 'touchstart', event => {
+    touchStartX = event.touches[0].clientX;
+    stopAuto();
+  }, { passive: true });
+  on(track, 'touchend', event => {
+    const distance = touchStartX - event.changedTouches[0].clientX;
+    if (Math.abs(distance) > 50) distance > 0 ? moveLeft() : moveRight();
     startAuto();
   }, { passive: true });
 
-  on(window, 'resize', () => goTo(cur % (maxIndex() + 1)), { passive: true });
+  on(slider, 'mouseenter', () => { paused = true; stopAuto(); });
+  on(slider, 'mouseleave', () => { paused = false; startAuto(); });
+  on(slider, 'focusin', () => { paused = true; stopAuto(); });
+  on(slider, 'focusout', event => {
+    if (!slider.contains(event.relatedTarget)) { paused = false; startAuto(); }
+  });
+  on(document, 'visibilitychange', startAuto);
+  on(reducedMotion, 'change', startAuto);
+  on(window, 'resize', () => window.requestAnimationFrame(() => {
+    pendingMoves = 0;
+    setPosition(position, false);
+  }), { passive: true });
 
-  goTo(0);
+  setPosition(position, false);
   startAuto();
 }
 
