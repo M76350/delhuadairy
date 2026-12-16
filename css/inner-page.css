@@ -7,3 +7,41 @@
 .breadcrumb a:hover { color: var(--c-secondary); }
 .breadcrumb .cur { color: #fff; font-weight: 600; }
 @media (min-width: 768px) { .page-hero { padding: 7.5rem 0 5rem; } }
+
+/* SEO landing-page content */
+.seo-content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+.seo-content-card {
+  border: 1px solid rgba(26,92,56,.12);
+  border-radius: 16px;
+  background: #fff;
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(26,92,56,.06);
+}
+.seo-content-card h2 {
+  color: #1a5c38;
+  font-family: var(--f-head);
+  font-size: 1.35rem;
+  margin-bottom: .55rem;
+}
+.seo-content-card p,
+.seo-content-card li {
+  color: #526057;
+  line-height: 1.75;
+}
+.seo-content-card ul {
+  margin: .5rem 0 0 1.1rem;
+}
+.seo-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.25rem;
+}
+@media (min-width: 768px) {
+  .seo-content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seo-content-card { padding: 1.75rem; }
+}

@@ -457,3 +457,53 @@
       .proc-visual img { transition: none; }
       .testi-track { transition: none; }
     }
+/* Local dairy SEO landing-page links */
+.local-services-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+.local-service-card {
+  display: block;
+  min-height: 210px;
+  padding: 1.5rem;
+  border: 1px solid rgba(26,92,56,.12);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(26,92,56,.06);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.local-service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(26,92,56,.28);
+  box-shadow: 0 14px 32px rgba(26,92,56,.12);
+}
+.local-service-card i {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: #e9f5ed;
+  color: #1a5c38;
+  font-size: 1.15rem;
+}
+.local-service-card h3 {
+  color: #17251c;
+  font-family: var(--f-head);
+  font-size: 1.25rem;
+  margin-bottom: .45rem;
+}
+.local-service-card p {
+  color: #647067;
+  line-height: 1.65;
+  font-size: .9rem;
+}
+@media (min-width: 640px) {
+  .local-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .local-services-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .local-service-card { min-height: 230px; }
+}
