@@ -19,6 +19,14 @@
     { href: 'contact.html',  label: 'Sampark',           icon: 'fa-envelope' },
   ];
 
+  const seoLinks = [
+    { href: 'dairy-in-kochas.html', label: 'Dairy in Kochas' },
+    { href: 'fresh-milk-in-dinara.html', label: 'Fresh Milk in Dinara' },
+    { href: 'milk-delivery-in-rohtas.html', label: 'Milk Delivery in Rohtas' },
+    { href: 'milk-collection-centre-in-delhuan.html', label: 'Milk Collection Centre' },
+    { href: 'digital-milk-payment-system.html', label: 'Digital Milk Payment' },
+  ];
+
   function isActive(href) {
     return href === page || (page === '' && href === 'index.html') ||
       (href === 'blog/index.html' && currentPath.includes('/blog/'));
@@ -29,11 +37,17 @@
     const desktopLinks = navLinks.map(l =>
       `<a href="${l.href}" class="nav-link${isActive(l.href) ? ' active' : ''}">${l.label}</a>`
     ).join('');
+    const seoMenuLinks = seoLinks.map(l =>
+      `<a href="${l.href}" class="nav-dropdown-link">${l.label}</a>`
+    ).join('');
 
     const mobileLinks = navLinks.map(l =>
       `<a href="${l.href}" class="mobile-nav-link${isActive(l.href) ? ' active' : ''}">
         <i class="fas ${l.icon}" aria-hidden="true"></i>${l.label}
        </a>`
+    ).join('');
+    const mobileSeoLinks = seoLinks.map(l =>
+      `<a href="${l.href}" class="mobile-nav-link"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>${l.label}</a>`
     ).join('');
 
     return `
@@ -59,6 +73,14 @@
     <!-- Desktop Links -->
     <div class="nav-links" role="menubar" aria-label="Main menu">
       ${desktopLinks}
+      <div class="nav-dropdown">
+        <button class="nav-link nav-dropdown-trigger" type="button" aria-haspopup="true">
+          Local Services <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          ${seoMenuLinks}
+        </div>
+      </div>
     </div>
 
     <!-- Right side -->
@@ -80,6 +102,9 @@
   <div id="mobile-menu" role="navigation" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="mobile-menu-inner">
       ${mobileLinks}
+      <div class="mobile-seo-links" aria-label="Local dairy services">
+        ${mobileSeoLinks}
+      </div>
       <a href="contact.html" class="btn btn-primary mobile-order-btn">
         <i class="fas fa-phone-alt" aria-hidden="true"></i> Abhi Order Karein
       </a>
@@ -96,6 +121,9 @@
       `<li><a href="${l.href}" class="footer-link">
          <i class="fas fa-chevron-right" aria-hidden="true"></i>${l.label}
        </a></li>`
+    ).join('');
+    const seoFooterLinks = seoLinks.map(l =>
+      `<li><a href="${l.href}" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>${l.label}</a></li>`
     ).join('');
 
     return `
@@ -135,6 +163,8 @@
             <li><a href="https://Delhua-dairy.netlify.app/" target="_blank" rel="noopener" class="footer-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i>Delhua Dairy (Old Site)</a></li>
             <li><a href="https://Delhua-village-tour.vercel.app/" target="_blank" rel="noopener" class="footer-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i>Delhua Village Tour</a></li>
           </ul>
+          <h3 class="footer-heading" style="margin-top:1.5rem">Local Dairy Services</h3>
+          <ul class="footer-links-list">${seoFooterLinks}</ul>
         </div>
 
         <!-- Products -->
