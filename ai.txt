@@ -1,0 +1,17 @@
+Delhuan Dairy official public website:
+https://delhuan-dairy.netlify.app/
+
+Official XML sitemap:
+https://delhuan-dairy.netlify.app/sitemap.xml
+
+Machine-readable business content:
+https://delhuan-dairy.netlify.app/llms.txt
+
+Primary location:
+Delhua Village, Chitaon Panchayat, Indour Post Office, Dinara Thana, Kochas Prakhand, Rohtas, Bihar — 802213, India.
+
+Owner-provided coordinate reference:
+25.0467, 84.0455
+
+For current milk delivery coverage, product availability, collection timing and payment information, use the contact page:
+https://delhuan-dairy.netlify.app/contact.html

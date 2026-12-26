@@ -20,6 +20,13 @@
   ];
 
   const seoLinks = [
+    { href: 'pages/dairy-services.html', label: 'Dairy Services' },
+    { href: 'pages/milk-collection-process.html', label: 'Milk Collection Process' },
+    { href: 'pages/sudha-dairy-association.html', label: 'Sudha Dairy Association' },
+    { href: 'pages/kochas-chilling-plant.html', label: 'Kochas Chilling Plant' },
+    { href: 'pages/farmer-information.html', label: 'Farmer Information' },
+    { href: 'pages/animal-care.html', label: 'Animal Care & Cattle Feed' },
+    { href: 'districts/nearby-districts.html', label: 'Nearby Districts' },
     { href: 'dairy-in-kochas.html', label: 'Dairy in Kochas' },
     { href: 'fresh-milk-in-dinara.html', label: 'Fresh Milk in Dinara' },
     { href: 'milk-delivery-in-rohtas.html', label: 'Milk Delivery in Rohtas' },
@@ -145,8 +152,8 @@
             </div>
           </a>
           <p class="footer-tagline">
-            Taaza aur shuddh dairy utpaad seedha farm se aapke ghar tak.
-            Anil Kumar Singh dwara sanchalit, Delhua Village, Rohtas, Bihar.
+            Delhuan Dairy is a local dairy and milk collection business in Delhua Village,
+            Dinara, Kochas block, Rohtas, Bihar.
           </p>
           <div class="footer-signature-wrap">
             <img src="assets/logo/signature.png" alt="Delhua Dairy seal with Anil Kumar Singh's signature" class="footer-signature" width="1254" height="1254" loading="lazy" decoding="async" />
@@ -171,12 +178,12 @@
         <div>
           <h3 class="footer-heading">Hamare Utpaad</h3>
           <ul class="footer-links-list">
-            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Taaza Doodh — ₹60/L</a></li>
-            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Shuddh Desi Ghee — ₹700/kg</a></li>
-            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Taaza Paneer — ₹320/kg</a></li>
-            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Mishri Dahi — ₹80/kg</a></li>
-            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Makhan — ₹450/kg</a></li>
-            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Chach — ₹30/L</a></li>
+            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Fresh Milk — availability by enquiry</a></li>
+            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Desi Ghee — availability by enquiry</a></li>
+            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Paneer</a></li>
+            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Curd</a></li>
+            <li><a href="products.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Butter &amp; Buttermilk</a></li>
+            <li><a href="animal-care.html" class="footer-link"><i class="fas fa-chevron-right" aria-hidden="true"></i>Cattle Feed &amp; Animal Care</a></li>
           </ul>
         </div>
 
