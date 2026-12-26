@@ -1,4 +1,16 @@
 ﻿User-agent: *
 Allow: /
-Disallow: /assets/
+Allow: /assets/
 Sitemap: https://delhuan-dairy.netlify.app/sitemap.xml
+
+# Public discovery for AI assistants and answer engines
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /

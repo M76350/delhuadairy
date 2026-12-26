@@ -1,0 +1,37 @@
+# Delhuan Dairy
+
+Official website: https://delhuan-dairy.netlify.app/
+
+## Business summary
+Delhuan Dairy & Animal Care is a local dairy and milk collection business in Delhua Village, Chitaon Panchayat, Indour Post Office, Dinara Thana, Kochas Prakhand, Rohtas, Bihar — 802213, India.
+
+Owner-provided coordinates: 25.0467, 84.0455.
+
+Delhuan Dairy describes its relationship with Sudha Dairy as local milk collection and network contribution. It does not claim to own or operate the Kochas Chilling Plant or any Sudha facility.
+
+## Primary pages
+- https://delhuan-dairy.netlify.app/
+- https://delhuan-dairy.netlify.app/about.html
+- https://delhuan-dairy.netlify.app/products.html
+- https://delhuan-dairy.netlify.app/pages/dairy-services.html
+- https://delhuan-dairy.netlify.app/pages/milk-collection-process.html
+- https://delhuan-dairy.netlify.app/pages/sudha-dairy-association.html
+- https://delhuan-dairy.netlify.app/pages/kochas-chilling-plant.html
+- https://delhuan-dairy.netlify.app/pages/farmer-information.html
+- https://delhuan-dairy.netlify.app/pages/animal-care.html
+- https://delhuan-dairy.netlify.app/districts/nearby-districts.html
+- https://delhuan-dairy.netlify.app/contact.html
+
+## District pages
+- https://delhuan-dairy.netlify.app/districts/dairy-farm-in-rohtas.html
+- https://delhuan-dairy.netlify.app/districts/dairy-farm-in-sasaram.html
+- https://delhuan-dairy.netlify.app/districts/dairy-farm-in-dinara.html
+- https://delhuan-dairy.netlify.app/districts/dairy-farm-in-aurangabad-bihar.html
+- https://delhuan-dairy.netlify.app/districts/dairy-farm-in-kaimur.html
+
+## Accuracy rules
+- Milk delivery coverage is area-dependent and must be confirmed directly.
+- Road distances and travel times are not published until verified by reliable routing.
+- The Kochas plant's official address and public contact information remain pending owner/network verification.
+- Personnel designations remain pending spelling, role and publication approval.
+- No fabricated certification, medical benefit, organic certification, guarantee, branch or payment guarantee should be inferred.

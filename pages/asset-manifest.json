@@ -1,0 +1,25 @@
+{
+  "downloadedImages": 0,
+  "convertedToWebP": 0,
+  "policy": "No third-party images were downloaded for this implementation. Existing WebP and JPEG files remain in use; generic or externally sourced photographs must not be presented as verified photographs of Delhuan Dairy or Kochas Chilling Plant.",
+  "existingAssets": [
+    {
+      "path": "assets/logo/Delhua-dairy-logo-image.webp",
+      "usage": "Brand logo",
+      "ownershipStatus": "Existing project/owner asset",
+      "license": "Owner-provided; confirm commercial reuse before external redistribution"
+    },
+    {
+      "path": "assets/images/Anillkumarsingh.jpeg",
+      "usage": "Owner/personnel image",
+      "ownershipStatus": "Existing project/owner asset",
+      "license": "Owner-provided; permission to publish is owner-confirmed by existing website use"
+    },
+    {
+      "path": "assets/images/",
+      "usage": "Existing dairy, farm and product imagery",
+      "ownershipStatus": "Review required",
+      "license": "Do not describe unlabeled stock or project photographs as documentary evidence of the business or plant"
+    }
+  ]
+}

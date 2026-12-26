@@ -45,3 +45,70 @@
   .seo-content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seo-content-card { padding: 1.75rem; }
 }
+
+.process-grid,
+.location-grid,
+.district-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.process-step,
+.info-panel,
+.district-card,
+.owner-review {
+  background: #fff;
+  border: 1px solid rgba(26,92,56,.12);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(26,92,56,.06);
+}
+.process-step { position: relative; }
+.process-number {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #1a5c38;
+  color: #fff;
+  font-family: var(--f-accent);
+  font-weight: 700;
+  margin-bottom: .75rem;
+}
+.process-step h3,
+.info-panel h2,
+.district-card h2,
+.owner-review h2 {
+  color: #1a5c38;
+  font-family: var(--f-head);
+  margin-bottom: .5rem;
+}
+.process-step p,
+.info-panel p,
+.district-card p,
+.owner-review p,
+.info-panel li,
+.district-card li {
+  color: #526057;
+  line-height: 1.75;
+}
+.owner-review {
+  border-left: 4px solid #f5a623;
+  background: #fffaf0;
+}
+.map-frame {
+  width: 100%;
+  min-height: 360px;
+  border: 0;
+  border-radius: 16px;
+  background: #edf4ef;
+}
+.owner-review-list {
+  margin: .75rem 0 0 1.1rem;
+}
+@media (min-width: 768px) {
+  .process-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .location-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .district-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}

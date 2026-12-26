@@ -1,2 +1,15 @@
 # Netlify fallback: unknown pages use the branded 404 document and keep 404 status.
+# Preserve the original URLs after organizing the new pages.
+/dairy-services.html /pages/dairy-services.html 301
+/milk-collection-process.html /pages/milk-collection-process.html 301
+/sudha-dairy-association.html /pages/sudha-dairy-association.html 301
+/kochas-chilling-plant.html /pages/kochas-chilling-plant.html 301
+/farmer-information.html /pages/farmer-information.html 301
+/animal-care.html /pages/animal-care.html 301
+/nearby-districts.html /districts/nearby-districts.html 301
+/dairy-farm-in-rohtas.html /districts/dairy-farm-in-rohtas.html 301
+/dairy-farm-in-sasaram.html /districts/dairy-farm-in-sasaram.html 301
+/dairy-farm-in-dinara.html /districts/dairy-farm-in-dinara.html 301
+/dairy-farm-in-aurangabad-bihar.html /districts/dairy-farm-in-aurangabad-bihar.html 301
+/dairy-farm-in-kaimur.html /districts/dairy-farm-in-kaimur.html 301
 /* /404.html 404
